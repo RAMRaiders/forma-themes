@@ -48,3 +48,7 @@ The format and the checks are documented in Forma's `docs/theme-authoring.md`.
 `sdk` is the range in the add-on's `addon.json`, `permissions` its own, and the package a zip
 with `addon.json` and its one JS file at the root or in one folder. Forma checks the hash, the
 id and version inside, and the manifest before it installs anything.
+
+An add-on with a **system part** (`"permissions": [..., "system"]`) runs scripts as root on the
+user's machine. Forma installs those only from this catalogue, so review every script in such a
+package before listing it, and pin its exact SHA-256.
