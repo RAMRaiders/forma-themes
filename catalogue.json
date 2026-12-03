@@ -1,4 +1,21 @@
 {
   "themes": [],
-  "addons": []
+  "addons": [
+    {
+      "id": "cyber",
+      "name": "Cyber",
+      "version": "0.1.0",
+      "author": "RAMRaiders",
+      "description": "Neon on circuit boards: each kind of system its own card, each system a page of what it is",
+      "category": "theme",
+      "contract": 1,
+      "permissions": [],
+      "previews": [
+        "https://github.com/RAMRaiders/forma-themes/releases/download/cyber-v0.1.0/cyber-categories.png",
+        "https://github.com/RAMRaiders/forma-themes/releases/download/cyber-v0.1.0/cyber-system.png"
+      ],
+      "download": "https://github.com/RAMRaiders/forma-themes/releases/download/cyber-v0.1.0/cyber-0.1.0.zip",
+      "sha256": "7f15370f1c0d3b448fb11585077e3f245d872dab0019adcfc3bb98e9d2b05324"
+    }
+  ]
 }
