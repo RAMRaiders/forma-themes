@@ -16,9 +16,17 @@ for (const list of ["themes", "addons"]) {
   if (!Array.isArray(entries)) problems.push(`\`${list}\` must be a list`);
   for (const [i, t] of (Array.isArray(entries) ? entries : []).entries()) {
     const at = `${list}[${i}] (${t?.id ?? "no id"})`;
-    for (const key of required) {
+    // A theme add-on names the theme contract it was made for instead of an SDK range.
+    const theme = list === "addons" && t.category === "theme";
+    for (const key of required.filter((k) => !(theme && k === "sdk"))) {
       if (typeof t[key] !== "string" || !t[key])
         problems.push(`${at}: \`${key}\` is missing`);
+    }
+    if (list === "addons") {
+      if (!["theme", "scraper", "music", "tool"].includes(t.category))
+        problems.push(`${at}: \`category\` must be theme, scraper, music or tool`);
+      if (theme && !Number.isInteger(t.contract))
+        problems.push(`${at}: a theme gives its \`contract\`, a whole number`);
     }
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id ?? ""))
       problems.push(`${at}: the id must be kebab-case`);

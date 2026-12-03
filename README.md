@@ -44,10 +44,20 @@ The format and the checks are documented in Forma's `docs/theme-authoring.md`.
 
 ## Add-ons
 
-`addons` lists Forma add-ons (see Forma's `docs/addons.md`) with the same fields as themes:
-`sdk` is the range in the add-on's `addon.json`, `permissions` its own, and the package a zip
-with `addon.json` and its one JS file at the root or in one folder. Forma checks the hash, the
-id and version inside, and the manifest before it installs anything.
+`addons` lists Forma add-ons (see Forma's `docs/addons.md`) with the same fields as themes,
+plus a `category`: `theme`, `scraper`, `music` or `tool`. `sdk` is the range in the add-on's
+`addon.json`, `permissions` its own, and the package a zip with `addon.json` and its one JS file
+at the root or in one folder. Forma checks the hash, the id and version inside, and the
+manifest before it installs anything.
+
+Themes for Forma's Godot UI are add-ons of the `theme` category: their package holds
+`addon.json` and the Godot pack it names, and the entry gives the theme `contract` it was made
+for instead of `sdk`:
+
+```json
+{ "id": "neon", "name": "Neon", "version": "1.0.0", "category": "theme", "contract": 1,
+  "download": "https://github.com/…/neon-1.0.0.zip", "sha256": "…" }
+```
 
 An add-on with a **system part** (`"permissions": [..., "system"]`) runs scripts as root on the
 user's machine. Forma installs those only from this catalogue, so review every script in such a
